@@ -1,0 +1,29 @@
+# Python 环境与缓存
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Node.js 依赖
+node_modules/
+
+# 编辑器配置
+.vscode/
+
+# 模型权重
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+checkpoints/
+
+# 缓存与临时文件
+.cache/
+*.log
+
+# 敏感信息
+.env
+.env.*
+!.env.example
+*.key
+*.pem

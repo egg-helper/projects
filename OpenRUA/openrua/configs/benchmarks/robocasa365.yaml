@@ -1,0 +1,183 @@
+# RoboCasa365 benchmark config. Same bridge code as the other benchmarks;
+# the increment over the arm-only ones is the mobile base: /cmd_vel in,
+# /odom out. Envs are built through robosuite.make with their factory
+# kwargs verbatim (see environments/robocasa.py); only controller_configs
+# is swapped to the JOINT_POSITION composite. Tasks, scenes, predicates
+# and split stay theirs.
+# Sections: task / protocol / agent / robot + simulator / install / scenes.
+
+entry_point: robocasa365   # the bridge loader: bundled name, or ./path to a module of your own
+task:
+  benchmark: robocasa365
+  # The official target50 evaluation set, copied out of their
+  # dataset_registry.py (TARGET_TASKS / TASK_SET_REGISTRY["target50"]):
+  # 18 atomic-seen + 16 composite-seen + 16 composite-unseen = 50 tasks,
+  # "50 representative ones out of the 365 tasks" (their paper 3.4.2).
+  # The suite string is their env-registry name (no prefix); task_id is
+  # unused here (one env per name).
+  suites:
+    # --- atomic_seen (18) ---
+    - CloseBlenderLid
+    - CloseFridge
+    - CloseToasterOvenDoor
+    - CoffeeSetupMug
+    - NavigateKitchen
+    - OpenCabinet
+    - OpenDrawer
+    - OpenStandMixerHead
+    - PickPlaceCounterToCabinet
+    - PickPlaceCounterToStove
+    - PickPlaceDrawerToCounter
+    - PickPlaceSinkToCounter
+    - PickPlaceToasterToCounter
+    - SlideDishwasherRack
+    - TurnOffStove
+    - TurnOnElectricKettle
+    - TurnOnMicrowave
+    - TurnOnSinkFaucet
+    # --- composite_seen (16) ---
+    - DeliverStraw
+    - GetToastedBread
+    - KettleBoiling
+    - LoadDishwasher
+    - PackIdenticalLunches
+    - PreSoakPan
+    - PrepareCoffee
+    - RinseSinkBasin
+    - ScrubCuttingBoard
+    - SearingMeat
+    - SetUpCuttingStation
+    - StackBowlsCabinet
+    - SteamInMicrowave
+    - StirVegetables
+    - StoreLeftoversInBowl
+    - WashLettuce
+    # --- composite_unseen (16) ---
+    - ArrangeBreadBasket
+    - ArrangeTea
+    - BreadSelection
+    - CategorizeCondiments
+    - CuttingToolSelection
+    - GarnishPancake
+    - GatherTableware
+    - HeatKebabSandwich
+    - MakeIceLemonade
+    - PanTransfer
+    - PortionHotDogs
+    - RecycleBottlesByType
+    - SeparateFreezerRack
+    - WaffleReheat
+    - WashFruitColander
+    - WeighIngredients
+  split: target              # held-out layouts/styles 1-10 (their eval
+                             # split mapping, copied verbatim)
+  init_states: seeded-reset  # seed -> env.rng -> reset (their gym
+                             # wrapper's semantics)
+
+protocol:
+  trials_per_task: 10        # ten rollouts per task, drawn their way.
+                             # Their protocol is 50 rollouts per task with
+                             # the (layout, style) pair drawn per reset
+                             # (kitchen.py rng.choice); the count is cut to
+                             # ten and nothing else changes. Ten i.i.d.
+                             # draws cover about 6.5 of the ten target
+                             # kitchens; so do their fifty, unevenly. The
+                             # count is the only declared deviation.
+  max_turns: 500             # generous ceiling; budgets are applied post hoc
+  active_wall_clock_minutes: 240    # generous ceiling; budgets are applied
+                             # post hoc from the success_at stamps
+  # Waiting out a quota wall is bounded: past either bound the trial
+  # gives up as quota-limited and the caller requeues it. 360 min covers
+  # a five-hour window with slack; a weekly wall is not waited out.
+  max_quota_wait_minutes: 360
+  max_suspensions: 4
+  # Suspend at a quota wall and resume the same session instead of losing
+  # the trial. On for these runs and off by default in the code (see
+  # libero_pro.yaml). Recorded per trial.
+  resume_on_quota_wall: true
+  clock:
+    mode: paused
+  base_cmd_policy: queue   # queue = one message -> one tick, deterministic,
+                           # bounded at depth 4 so a flood cannot queue
+                           # displacement. latest = real-robot setpoint
+                           # semantics (free-running clocks only).
+
+agent:                       # same agent and workspace template as libero_pro
+  name: claude-code      # the agent (configs/agents/claude-code.yaml)
+  model: claude-opus-5
+  options:
+    effort: high         # reasoning effort, pinned so a CLI default change
+                         # cannot drift it; stamped into each trial's meta
+
+robot: panda-omron        # configs/robots/panda-omron.yaml
+simulator: robosuite      # configs/simulators/robosuite.yaml; RoboCasa builds on it
+
+install:                  # RoboCasa's world: robosuite 1.5.2 plus the kitchens
+  ros_distro: humble
+  python: "3.10"
+  checkouts:
+    - path: robocasa365/robocasa
+      repo: https://github.com/robocasa/robocasa.git
+      commit: 921c9a5736a8d0ea5589657898aadcfa55a6a195
+    - path: robocasa365/robosuite
+      repo: https://github.com/ARISE-Initiative/robosuite.git
+      commit: 5ce6643f3092639d08f7b0f90ed1c6a84f50552c
+  requirements: robocasa365/requirements.txt  # uv pip freeze of the venv the reported runs used
+  editable: [robocasa365/robocasa, robocasa365/robosuite]
+  # The kitchen assets (~10G download, ~23G unpacked), from robocasa's own script.
+  shell: |
+    ASSETS={root}/robocasa365/robocasa/robocasa/models/assets
+    if [ -d "$ASSETS/objects/objaverse" ] && [ -d "$ASSETS/objects/lightwheel" ] && [ -d "$ASSETS/textures" ]; then
+      note "robocasa assets present"
+    else
+      note "downloading robocasa kitchen assets (~10G, extracts to ~23G)"
+      (cd {root}/robocasa365/robocasa && echo y | run {venv}/bin/python -m robocasa.scripts.download_kitchen_assets --type all)
+    fi
+  gpus: false             # true on a GPU host (nvidia-container-toolkit
+                          # required): EGL rendering moves to the GPU
+                          # (~214 -> ~10 ms/frame on whole-room scenes);
+                          # physics stays CPU, so results stay comparable
+
+scenes:
+  cameras:
+    resolution: [640, 480]
+    # Their canonical eval cameras; the scene defines many more, narrowed
+    # to keep render cost sane on whole-room scenes under software rendering.
+    list: [robot0_agentview_left, robot0_agentview_right, robot0_eye_in_hand]
+    rate_hz: 2
+    render_mode: on_demand
+    record: [robot0_agentview_left, robot0_eye_in_hand]  # --record default: main view, inset
+  robots:
+    panda-omron:            # RoboCasa's assets bring this body; robosuite's own do not
+      engine_model: PandaOmron
+      controller: JOINT_POSITION
+      controller_config: controllers/pandaomron_joint_ctrl.json  # bundled name under configs/robots/controllers/, or a path relative to this file
+      controller_kp_scale: 1  # gains live in the JSON (kp=1500 arm, their
+                              # defaults for torso/base)
+      joint_name_map:
+        robot0_: panda_
+        gripper0_: panda_
+      gripper:                 # the bridge reads a goal as open or closed,
+        holds_partway: false   # whichever is nearer, and sets no force limit
+        effort_honoured: false
+        joint: panda_right_finger_joint1
+      control:
+        gripper:
+          settle_steps: 10
+      tf:
+        hand: false
+        base_body: robot0_link0    # the arm root rides the mobile base
+        hand_body: robot0_right_hand
+                                   # (robot0_base is a static dummy on PandaOmron)
+      planning:
+        planning_frame: world  # MoveIt's model frame: the SRDF's floating virtual joint
+                               # world->panda_link0 follows the bridge's TF, so IK reads
+                               # poses and FK returns them in world coordinates
+      base:
+        body: mobilebase0_base     # the body that actually rides the base
+                                   # (robot0_base is a static dummy)
+        effective_speed_note: unit vx tracks ~0.056 m/s effective
+          (velocity ramp restarts per message)
+        # Measured: unit vx tracks ~0.056 m/s effective under one-message-one-
+        # tick paused-clock streaming (their velocity ramp restarts per goal).
+        # Surfaced to the agent through the workspace docs, not tuned away.

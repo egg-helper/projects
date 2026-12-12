@@ -1,0 +1,73 @@
+{
+  "note": "The second contiguous two-command burst executed after the monitor's 8-second synchronized-sample timeout. Tick 3 and tick 4 intermediate samples were not retained by the volatile ROS topics; this is the final state after both delayed ticks.",
+  "stamp": 4.249999999,
+  "odom": {
+    "x": 0.796083828595423,
+    "y": -2.2146993075744734,
+    "z": 0.0,
+    "quaternion_xyzw": [0.0, 0.0, -0.9999313487821427, 0.011717411093111507],
+    "yaw_deg": -178.65725286787395,
+    "linear_velocity": [0.0, 0.0, 0.0],
+    "angular_velocity": [0.0, 0.0, 0.0]
+  },
+  "joint_state": {
+    "name": [
+      "panda_joint1",
+      "panda_joint2",
+      "panda_joint3",
+      "panda_joint4",
+      "panda_joint5",
+      "panda_joint6",
+      "panda_joint7",
+      "panda_right_finger_joint1",
+      "panda_right_finger_joint2"
+    ],
+    "position": [
+      -0.0024867977249884276,
+      -0.20525139261123754,
+      0.00030278440467416175,
+      -0.47368882599670165,
+      0.004137088762244408,
+      0.3028344620074975,
+      0.1848537217395979,
+      0.03991082630188331,
+      -0.03995118513868538
+    ],
+    "velocity": [
+      -2.0456901584007866e-06,
+      -1.7744342583404003e-07,
+      -3.5100929406999455e-06,
+      4.9765740348354145e-08,
+      -2.486316016709878e-06,
+      1.143887854102126e-09,
+      1.3267904222647443e-06,
+      6.082808484262305e-05,
+      -6.027584700180962e-05
+    ],
+    "effort": [
+      0.007532413822971034,
+      -2.323005267792653,
+      0.0024031540791334474,
+      2.0900981018342746,
+      0.006100694097881853,
+      2.2687655014106274,
+      -0.0013226657291289614,
+      0.08929535428637081,
+      -0.048935413008621254
+    ]
+  },
+  "wrench": {
+    "force": [-0.09408032258882736, 0.1481362364873975, -5.098180566345108],
+    "torque": [-0.02099551653487649, -0.013264772428213008, -0.000621581834640146]
+  },
+  "derived_from_initial": {
+    "actual_rotation_deg": 0.05080112449752949,
+    "total_translation_m": 0.00015094605265676597,
+    "coupling_m_per_rad": 0.17024370694417926
+  },
+  "second_pair_aggregate": {
+    "rotation_deg": 0.025627585481273366,
+    "translation_m": 0.00007260097927034402,
+    "coupling_m_per_rad": 0.16231453812717145
+  }
+}

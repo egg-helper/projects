@@ -1,0 +1,391 @@
+{
+  "reason": "did not receive two synchronized ticks",
+  "records": [
+    {
+      "command": {
+        "angular_z": 0.1,
+        "linear_xyz": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "kind": "initial",
+      "sample": {
+        "joints": {
+          "effort": {
+            "panda_joint1": 0.03408163476918858,
+            "panda_joint2": -2.3121051191955084,
+            "panda_joint3": 0.011123297654620393,
+            "panda_joint4": 2.0842323100808122,
+            "panda_joint5": 0.011443439475736748,
+            "panda_joint6": 2.2684921013579995,
+            "panda_joint7": -0.0038686379456242593,
+            "panda_right_finger_joint1": 0.10256523922409855,
+            "panda_right_finger_joint2": -0.06216316102386088
+          },
+          "position": {
+            "panda_joint1": -0.002486908573227126,
+            "panda_joint2": -0.20525183132258845,
+            "panda_joint3": 0.0003025272911533117,
+            "panda_joint4": -0.47368894254956706,
+            "panda_joint5": 0.004137171618781981,
+            "panda_joint6": 0.3028344442758782,
+            "panda_joint7": 0.18485365820740232,
+            "panda_right_finger_joint1": 0.03989757896646612,
+            "panda_right_finger_joint2": -0.03993798127023976
+          },
+          "velocity": {
+            "panda_joint1": -1.028589729033376e-05,
+            "panda_joint2": -3.5375151576736473e-06,
+            "panda_joint3": -8.46296188205275e-06,
+            "panda_joint4": 2.991124881240455e-06,
+            "panda_joint5": -7.221444628045213e-06,
+            "panda_joint6": -9.765264212533993e-07,
+            "panda_joint7": 4.722094157170751e-06,
+            "panda_right_finger_joint1": 7.210284510612445e-05,
+            "panda_right_finger_joint2": -7.221563181154656e-05
+          }
+        },
+        "odom": {
+          "angular_velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "linear_velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternion_xyzw": [
+            0.0,
+            0.0,
+            -0.9999364451239129,
+            0.011274116947783026
+          ],
+          "x": 0.7961665332634321,
+          "y": -2.2148255796961083,
+          "yaw_deg": -178.70805399237148,
+          "yaw_rad": -3.1190439419986795,
+          "z": 0.0
+        },
+        "stamp": 4.049999999,
+        "stamp_ns": 4049999999,
+        "wrench": {
+          "force": [
+            -0.09452750343581277,
+            0.15048296570104466,
+            -5.098077068718305
+          ],
+          "force_norm": 5.101173430737619,
+          "torque": [
+            -0.02135553989319977,
+            -0.013225885251598988,
+            -0.0036399460211402586
+          ],
+          "torque_norm": 0.025381732246939435
+        }
+      },
+      "thresholds": {
+        "arm_step_rad": 0.001,
+        "arm_total_rad": 0.003,
+        "coupling_check_after_yaw_deg": 0.2,
+        "coupling_m_per_rad": 0.05,
+        "finger_step_rad": 0.001,
+        "force_step_n": 2.0,
+        "step_translation_m": 0.0003,
+        "step_yaw_deg": 0.6,
+        "torque_step_nm": 0.5,
+        "total_translation_m": 0.002
+      }
+    },
+    {
+      "kind": "step",
+      "metrics": {
+        "accumulated_yaw_deg": 0.012833261740216251,
+        "accumulated_yaw_rad": 0.00022398267113699077,
+        "arm_max_step_delta_joint": "panda_joint3",
+        "arm_max_step_delta_rad": 5.8079768279158984e-08,
+        "arm_max_total_delta_joint": "panda_joint3",
+        "arm_max_total_delta_rad": 5.8079768279158984e-08,
+        "burst": 1,
+        "coupling_m_per_rad": 0.18029535714009381,
+        "delta_yaw_deg": 0.012833261740216251,
+        "delta_yaw_rad": 0.00022398267113699077,
+        "finger_max_step_delta_joint": "panda_right_finger_joint2",
+        "finger_max_step_delta_rad": 3.5321045527905715e-06,
+        "force_norm_step_change": 3.2294059272075515e-05,
+        "step_translation_m": 4.0383035685835935e-05,
+        "torque_norm_step_change": 0.00040199590410975455,
+        "total_translation_m": 4.0383035685835935e-05
+      },
+      "sample": {
+        "joints": {
+          "effort": {
+            "panda_joint1": -0.0002485335171378155,
+            "panda_joint2": -2.3223253982395455,
+            "panda_joint3": -0.003212485690767053,
+            "panda_joint4": 2.090242426279959,
+            "panda_joint5": 0.0027057692672693063,
+            "panda_joint6": 2.268766703942012,
+            "panda_joint7": 5.977288359404799e-05,
+            "panda_right_finger_joint1": 0.0990375770181231,
+            "panda_right_finger_joint2": -0.058624609054028554
+          },
+          "position": {
+            "panda_joint1": -0.002486913355863605,
+            "panda_joint2": -0.20525185856086836,
+            "panda_joint3": 0.0003025853709215909,
+            "panda_joint4": -0.4736889249418251,
+            "panda_joint5": 0.004137203312476251,
+            "panda_joint6": 0.30283443364771273,
+            "panda_joint7": 0.1848536533602155,
+            "panda_right_finger_joint1": 0.03990110069446244,
+            "panda_right_finger_joint2": -0.03994151337479255
+          },
+          "velocity": {
+            "panda_joint1": 1.8893802619117725e-06,
+            "panda_joint2": 2.715103196725825e-07,
+            "panda_joint3": 3.189011972705353e-06,
+            "panda_joint4": -1.7793135322393237e-07,
+            "panda_joint5": 2.571193329232522e-06,
+            "panda_joint6": 8.722092695211054e-08,
+            "panda_joint7": -1.3864002781618673e-06,
+            "panda_right_finger_joint1": 6.913574028107718e-05,
+            "panda_right_finger_joint2": -6.899192328827444e-05
+          }
+        },
+        "odom": {
+          "angular_velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "linear_velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternion_xyzw": [
+            0.0,
+            0.0,
+            -0.9999351762498702,
+            0.011386101094821736
+          ],
+          "x": 0.7961440901751539,
+          "y": -2.2147920074254115,
+          "yaw_deg": -178.69522073063126,
+          "yaw_rad": -3.1188199593275425,
+          "z": 0.0
+        },
+        "stamp": 4.099999999,
+        "stamp_ns": 4099999999,
+        "wrench": {
+          "force": [
+            -0.09836577367325938,
+            0.1451877486680806,
+            -5.09819031999659
+          ],
+          "force_norm": 5.101205724796891,
+          "torque": [
+            -0.020496433092863347,
+            -0.013971281304607104,
+            0.002947330475972812
+          ],
+          "torque_norm": 0.02497973634282968
+        }
+      },
+      "step": 1
+    },
+    {
+      "kind": "step",
+      "metrics": {
+        "accumulated_yaw_deg": 0.02517353901625613,
+        "accumulated_yaw_rad": 0.00043936114021292383,
+        "arm_max_step_delta_joint": "panda_joint2",
+        "arm_max_step_delta_rad": 2.4595834130503036e-07,
+        "arm_max_total_delta_joint": "panda_joint2",
+        "arm_max_total_delta_rad": 2.187200613956719e-07,
+        "burst": 1,
+        "coupling_m_per_rad": 0.17831589749123064,
+        "delta_yaw_deg": 0.012340277276039882,
+        "delta_yaw_rad": 0.00021537846907593308,
+        "finger_max_step_delta_joint": "panda_right_finger_joint1",
+        "finger_max_step_delta_rad": 3.3865882698644323e-06,
+        "force_norm_step_change": 3.0832383774992422e-06,
+        "step_translation_m": 3.7965589017561586e-05,
+        "torque_norm_step_change": 0.00020703646864033906,
+        "total_translation_m": 7.834507603983794e-05
+      },
+      "sample": {
+        "joints": {
+          "effort": {
+            "panda_joint1": 0.014116362680470458,
+            "panda_joint2": -2.322972574622752,
+            "panda_joint3": 0.00697500038352751,
+            "panda_joint4": 2.0899402046084545,
+            "panda_joint5": 0.00844273215656451,
+            "panda_joint6": 2.268770668439896,
+            "panda_joint7": -0.002288574542605873,
+            "panda_right_finger_joint1": 0.09564515125817508,
+            "panda_right_finger_joint2": -0.05525393474530205
+          },
+          "position": {
+            "panda_joint1": -0.00248688029526521,
+            "panda_joint2": -0.20525161260252706,
+            "panda_joint3": 0.0003026313951694215,
+            "panda_joint4": -0.47368887470667026,
+            "panda_joint5": 0.00413717144624013,
+            "panda_joint6": 0.3028344491292352,
+            "panda_joint7": 0.18485367121202922,
+            "panda_right_finger_joint1": 0.039904487282732305,
+            "panda_right_finger_joint2": -0.0399448780364055
+          },
+          "velocity": {
+            "panda_joint1": -1.125847191089019e-07,
+            "panda_joint2": -3.704626242181112e-07,
+            "panda_joint3": 4.500272862323852e-07,
+            "panda_joint4": 3.018193615426966e-07,
+            "panda_joint5": 3.397192787342549e-07,
+            "panda_joint6": -7.628684093796007e-08,
+            "panda_joint7": -1.273904547022667e-07,
+            "panda_right_finger_joint1": 6.621699524191358e-05,
+            "panda_right_finger_joint2": -6.598557539946164e-05
+          }
+        },
+        "odom": {
+          "angular_velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "linear_velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternion_xyzw": [
+            0.0,
+            0.0,
+            -0.9999339442912515,
+            0.011493783282309294
+          ],
+          "x": 0.7961235954792775,
+          "y": -2.2147600488054415,
+          "yaw_deg": -178.6828804533552,
+          "yaw_rad": -3.1186045808584666,
+          "z": 0.0
+        },
+        "stamp": 4.149999999,
+        "stamp_ns": 4149999999,
+        "wrench": {
+          "force": [
+            -0.10047340734741092,
+            0.14411400802237187,
+            -5.09818276940758
+          ],
+          "force_norm": 5.101208808035269,
+          "torque": [
+            -0.020315912148302313,
+            -0.01430307909546823,
+            0.004130274401035308
+          ],
+          "torque_norm": 0.02518677281147002
+        }
+      },
+      "step": 2
+    },
+    {
+      "burst": 1,
+      "decision": "second pair permitted",
+      "kind": "burst_decision"
+    },
+    {
+      "actual_rotation_deg": 0.02517353901625613,
+      "actual_rotation_rad": 0.00043936114021292383,
+      "final_sample": {
+        "joints": {
+          "effort": {
+            "panda_joint1": 0.014116362680470458,
+            "panda_joint2": -2.322972574622752,
+            "panda_joint3": 0.00697500038352751,
+            "panda_joint4": 2.0899402046084545,
+            "panda_joint5": 0.00844273215656451,
+            "panda_joint6": 2.268770668439896,
+            "panda_joint7": -0.002288574542605873,
+            "panda_right_finger_joint1": 0.09564515125817508,
+            "panda_right_finger_joint2": -0.05525393474530205
+          },
+          "position": {
+            "panda_joint1": -0.00248688029526521,
+            "panda_joint2": -0.20525161260252706,
+            "panda_joint3": 0.0003026313951694215,
+            "panda_joint4": -0.47368887470667026,
+            "panda_joint5": 0.00413717144624013,
+            "panda_joint6": 0.3028344491292352,
+            "panda_joint7": 0.18485367121202922,
+            "panda_right_finger_joint1": 0.039904487282732305,
+            "panda_right_finger_joint2": -0.0399448780364055
+          },
+          "velocity": {
+            "panda_joint1": -1.125847191089019e-07,
+            "panda_joint2": -3.704626242181112e-07,
+            "panda_joint3": 4.500272862323852e-07,
+            "panda_joint4": 3.018193615426966e-07,
+            "panda_joint5": 3.397192787342549e-07,
+            "panda_joint6": -7.628684093796007e-08,
+            "panda_joint7": -1.273904547022667e-07,
+            "panda_right_finger_joint1": 6.621699524191358e-05,
+            "panda_right_finger_joint2": -6.598557539946164e-05
+          }
+        },
+        "odom": {
+          "angular_velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "linear_velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternion_xyzw": [
+            0.0,
+            0.0,
+            -0.9999339442912515,
+            0.011493783282309294
+          ],
+          "x": 0.7961235954792775,
+          "y": -2.2147600488054415,
+          "yaw_deg": -178.6828804533552,
+          "yaw_rad": -3.1186045808584666,
+          "z": 0.0
+        },
+        "stamp": 4.149999999,
+        "stamp_ns": 4149999999,
+        "wrench": {
+          "force": [
+            -0.10047340734741092,
+            0.14411400802237187,
+            -5.09818276940758
+          ],
+          "force_norm": 5.101208808035269,
+          "torque": [
+            -0.020315912148302313,
+            -0.01430307909546823,
+            0.004130274401035308
+          ],
+          "torque_norm": 0.02518677281147002
+        }
+      },
+      "kind": "final",
+      "reason": "did not receive two synchronized ticks",
+      "status": "stopped",
+      "steps_completed": 2,
+      "total_translation_m": 7.834507603983794e-05
+    }
+  ],
+  "status": "stopped"
+}

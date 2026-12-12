@@ -1,0 +1,250 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "openrua"
+version = "0.33.3"
+description = "Let your Claude Code or Codex control any robot, real or simulated, through the standard ROS 2 CLI and client library."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Zhaoyang Chu", email = "zhaoyang.chu.25@ucl.ac.uk" }]
+keywords = ["openrua", "robot-use-agent", "robotics", "ros2", "claude-code", "codex", "coding-agent", "llm"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    # rclpy comes from the ROS distribution (system site-packages), never from pip.
+    # Simulator deps (robosuite / LIBERO / RoboCasa) live in the substrate venvs.
+    "numpy",
+    "pyyaml",
+    "pydantic>=2",
+    "tomli>=2; python_version < '3.11'",
+    "apscheduler>=3.11.2,<4",
+    "nodejs-wheel-binaries>=22.20,<23",
+    "pillow",
+    "imageio-ffmpeg",
+]
+
+[project.optional-dependencies]
+pi = []  # Compatibility extra; Pi is now the default terminal.
+tui = []  # Compatibility extra; the terminal interface is installed by default.
+browser-test = ["pytest", "playwright>=1.50,<2"]
+demo = ["imageio"]
+dev = ["pytest", "import-linter", "imageio"]
+
+[project.urls]
+Homepage = "https://openrua.sh"
+Repository = "https://github.com/terminalworld/OpenRUA"
+Documentation = "https://github.com/terminalworld/OpenRUA/tree/main/docs"
+Paper = "https://arxiv.org/abs/2610.02459"
+
+[project.scripts]
+openrua = "openrua.cli:main"
+openrua-bridge = "openrua.robot.sim.bridge.main:main"
+
+[tool.hatch.build]
+artifacts = ["/openrua/terminal/assets/**"]
+
+[tool.hatch.build.hooks.custom]
+path = "hatch_build.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["openrua"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+# ---------------------------------------------------------------------------
+# Architecture contract (machine-enforced by tests/test_layering.py; the
+# import-linter config below states the same rules). Prose version:
+# docs/architecture.md.
+#
+#   robot       the machine the agent operates, provided by a backend
+#               (sim/ or real/; up() dispatches on backend.kind). The
+#               host side is data-fed; sim/bridge/ is the simulated
+#               robot's own software (container: environments + engines
+#               + ros + rpc + main). Inside the bridge the four parts
+#               never see each other (parameters only, passed by main).
+#               Host code never imports the bridge (rclpy lives in the
+#               container).
+#   sandbox     the agent's terminal: machine + config -> live sandbox
+#               container with the workspace docs seeded; imports no
+#               other layer (what the agent experiences knows nothing
+#               about scoring)
+#   proxy       the whitelist proxy; imports no other unit
+#   agents      the agent contract, the registry (manifests under
+#               configs/agents, hooks under plugins/agents), the launcher,
+#               the prompts; imports config and errors only
+#   runner      running trials: main, bringup, trial, operators, session,
+#               preflight (every promise the workspace docs make, verified
+#               before the agent starts), record (sole writer under runs/),
+#               lock.
+#               preflight, record and lock are leaves; the rest imports
+#               host-side resource units, never openrua.robot.sim.bridge
+#               live/live_state retain interactive resources; managed combines
+#               them with native conversations and shared session execution.
+#   sessions    user-message coordination via agent contracts and injected
+#               storage/transport, never robot resources or vendor plugins.
+#   terminal    keyboard presentation through injected operations and the session API.
+#   web         browser assets supplied by the caller to the HTTP adapter.
+#   artifacts   read-only workspace access with explicit root and limits.
+#   cli         the command line (openrua, exec, connect, up | down | agent | ...);
+#               one module per verb, composing the units above
+#   config, errors, testing
+#               leaves shared by the host side: the schema, the loader and
+#               where things live; the error family; the agent conformance
+#               test. The bridge imports none of them (resolved paths and
+#               validated dicts reach it as data). doctor sits with cli
+#               above the units: no unit imports it.
+#
+# Cross-layer communication otherwise: (1) configs at startup
+# (configs/robots, configs/benchmarks), (2) the DDS / subprocess boundary
+# at runtime, (3) trial files under runs/, (4) the local shared-session API
+# and durable events. The contracts below define the permitted imports.
+# ---------------------------------------------------------------------------
+[tool.importlinter]
+root_package = "openrua"
+
+[[tool.importlinter.contracts]]
+name = "review artifacts have no agent, session or runtime dependencies"
+type = "forbidden"
+source_modules = ["openrua.reviews"]
+forbidden_modules = ["openrua.agents", "openrua.runner", "openrua.sandbox", "openrua.robot", "openrua.sessions", "openrua.cli", "openrua.config"]
+
+[[tool.importlinter.contracts]]
+name = "skill files are independent of agents, sessions and robot runtimes"
+type = "forbidden"
+source_modules = ["openrua.skills"]
+forbidden_modules = ["openrua.agents", "openrua.runner", "openrua.sandbox", "openrua.robot", "openrua.sessions", "openrua.cli", "openrua.config"]
+
+[[tool.importlinter.contracts]]
+name = "nobody host-side imports the bridge (container-only; DDS/stdio reach it)"
+type = "forbidden"
+source_modules = ["openrua.cli", "openrua.runner", "openrua.sandbox", "openrua.proxy", "openrua.agents"]
+forbidden_modules = ["openrua.robot.sim.bridge"]
+
+[[tool.importlinter.contracts]]
+name = "only the runner brings robots up"
+type = "forbidden"
+source_modules = ["openrua.runner.preflight", "openrua.runner.record", "openrua.sandbox", "openrua.proxy", "openrua.agents"]
+forbidden_modules = ["openrua.robot"]
+
+[[tool.importlinter.contracts]]
+name = "the bridge is self-contained (nothing from openrua outside itself)"
+type = "forbidden"
+source_modules = ["openrua.robot.sim.bridge"]
+forbidden_modules = ["openrua.cli", "openrua.runner", "openrua.sandbox", "openrua.proxy", "openrua.agents", "openrua.robot.base", "openrua.robot.real", "openrua.robot.sim.build", "openrua.robot.sim.install", "openrua.robot.sim.up", "openrua.robot.sim.down", "openrua.robot.sim.client"]
+
+[[tool.importlinter.contracts]]
+name = "the robot host side consumes data only (no shared leaf, never the bridge, no host layer)"
+type = "forbidden"
+source_modules = ["openrua.robot.base", "openrua.robot.real", "openrua.robot.sim.build", "openrua.robot.sim.install", "openrua.robot.sim.up", "openrua.robot.sim.down", "openrua.robot.sim.client"]
+forbidden_modules = ["openrua.cli", "openrua.runner", "openrua.sandbox", "openrua.proxy", "openrua.agents", "openrua.config", "openrua.robot.sim.bridge"]
+
+[[tool.importlinter.contracts]]
+name = "environments, engines, ros, rpc never see each other (parameters only)"
+type = "independence"
+modules = ["openrua.robot.sim.bridge.environments", "openrua.robot.sim.bridge.engines", "openrua.robot.sim.bridge.ros", "openrua.robot.sim.bridge.rpc"]
+
+[[tool.importlinter.contracts]]
+name = "sandbox imports no other unit (what the agent experiences knows nothing about scoring)"
+type = "forbidden"
+source_modules = ["openrua.sandbox"]
+forbidden_modules = ["openrua.runner", "openrua.cli"]
+
+[[tool.importlinter.contracts]]
+name = "preflight and record are leaves (handles and paths are handed in)"
+type = "forbidden"
+source_modules = ["openrua.runner.preflight", "openrua.runner.record"]
+forbidden_modules = ["openrua.sandbox", "openrua.proxy", "openrua.agents", "openrua.cli"]
+
+[[tool.importlinter.contracts]]
+name = "leaves import no layer (agents, proxy)"
+type = "forbidden"
+source_modules = ["openrua.agents", "openrua.proxy"]
+forbidden_modules = ["openrua.runner", "openrua.sandbox", "openrua.cli"]
+
+[[tool.importlinter.contracts]]
+name = "the bridge never sees the host-side leaves (config, errors, doctor, testing)"
+type = "forbidden"
+source_modules = ["openrua.robot.sim.bridge"]
+forbidden_modules = ["openrua.config", "openrua.errors", "openrua.doctor", "openrua.testing"]
+
+[[tool.importlinter.contracts]]
+name = "no unit imports the top layer (cli, doctor, testing)"
+type = "forbidden"
+source_modules = ["openrua.robot", "openrua.sandbox", "openrua.proxy", "openrua.agents", "openrua.runner", "openrua.config", "openrua.errors", "openrua.demo"]
+forbidden_modules = ["openrua.cli", "openrua.doctor", "openrua.testing"]
+
+[[tool.importlinter.contracts]]
+name = "demo reads a trial's files and imports errors only"
+type = "forbidden"
+source_modules = ["openrua.demo"]
+forbidden_modules = ["openrua.robot", "openrua.sandbox", "openrua.proxy", "openrua.agents", "openrua.runner", "openrua.config", "openrua.cli", "openrua.doctor", "openrua.testing"]
+
+[[tool.importlinter.contracts]]
+name = "hooks modules import the agent contract only"
+type = "forbidden"
+source_modules = ["openrua.plugins"]
+forbidden_modules = ["openrua.agents.registry", "openrua.agents.launcher", "openrua.agents.credentials", "openrua.agents.prompts", "openrua.config", "openrua.errors", "openrua.robot", "openrua.sandbox", "openrua.proxy", "openrua.runner", "openrua.cli", "openrua.doctor", "openrua.testing"]
+
+[[tool.importlinter.contracts]]
+name = "units read validated dicts, never the config schema"
+type = "forbidden"
+source_modules = ["openrua.robot", "openrua.sandbox", "openrua.proxy", "openrua.runner.preflight", "openrua.runner.record"]
+forbidden_modules = ["openrua.config"]
+
+
+[[tool.importlinter.contracts]]
+name = "session coordination sees contracts, not robot resources or vendor plugins"
+type = "forbidden"
+source_modules = ["openrua.sessions"]
+forbidden_modules = ["openrua.cli", "openrua.doctor", "openrua.testing", "openrua.plugins",
+                     "openrua.robot", "openrua.sandbox", "openrua.proxy", "openrua.runner", "openrua.config"]
+
+[[tool.importlinter.contracts]]
+name = "agent plugins and leaves never coordinate user sessions"
+type = "forbidden"
+source_modules = ["openrua.agents", "openrua.plugins", "openrua.robot", "openrua.sandbox",
+                  "openrua.proxy", "openrua.config", "openrua.errors"]
+forbidden_modules = ["openrua.sessions"]
+
+[[tool.importlinter.contracts]]
+name = "browser assets are a leaf, supplied explicitly to the HTTP adapter"
+type = "forbidden"
+source_modules = ["openrua.web"]
+forbidden_modules = ["openrua.sessions", "openrua.agents", "openrua.plugins", "openrua.runner", "openrua.robot", "openrua.sandbox", "openrua.config", "openrua.cli"]
+
+[[tool.importlinter.contracts]]
+name = "session coordination does not select browser assets"
+type = "forbidden"
+source_modules = ["openrua.sessions"]
+forbidden_modules = ["openrua.web"]
+
+[[tool.importlinter.contracts]]
+name = "workspace artifact readers are independent leaves"
+type = "forbidden"
+source_modules = ["openrua.artifacts"]
+forbidden_modules = ["openrua.sessions", "openrua.agents", "openrua.plugins", "openrua.runner", "openrua.robot", "openrua.sandbox", "openrua.config", "openrua.cli", "openrua.web", "openrua.proxy", "openrua.doctor", "openrua.testing", "openrua.demo", "openrua.errors"]
+
+[[tool.importlinter.contracts]]
+name = "Pi launcher consumes injected operations, never product internals"
+type = "forbidden"
+source_modules = ["openrua.terminal"]
+forbidden_modules = ["openrua.robot", "openrua.runner", "openrua.sandbox", "openrua.proxy",
+                     "openrua.agents", "openrua.plugins", "openrua.config", "openrua.cli",
+                     "openrua.sessions"]
+
+[[tool.importlinter.contracts]]
+name = "execution never depends on Pi presentation"
+type = "forbidden"
+source_modules = ["openrua.sessions", "openrua.runner", "openrua.agents", "openrua.plugins",
+                  "openrua.robot", "openrua.sandbox", "openrua.proxy", "openrua.config", "openrua.errors"]
+forbidden_modules = ["openrua.terminal"]

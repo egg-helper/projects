@@ -1,0 +1,90 @@
+{
+  "input": {
+    "path": "/workspace/observations/20261212T043930Z/left_right_local_world.ply",
+    "points": 614400,
+    "retained_unchanged": true,
+    "sha256_after": "b1f1f191836cc7d5ef5432be8de404eba3eaf91928ee33d63bf32f3ce7b120f9",
+    "sha256_before": "b1f1f191836cc7d5ef5432be8de404eba3eaf91928ee33d63bf32f3ce7b120f9"
+  },
+  "input_header": [
+    "ply",
+    "format binary_little_endian 1.0",
+    "comment OpenRUA current-view local point cloud; NOT a complete room map",
+    "comment frame world",
+    "comment stamp 4.249999999",
+    "comment filter finite depth and depth > 0 only; no crop, voxel, or deduplication",
+    "element vertex 614400",
+    "property float x",
+    "property float y",
+    "property float z",
+    "property uchar red",
+    "property uchar green",
+    "property uchar blue",
+    "end_header"
+  ],
+  "other_filters": {
+    "bounding_box_filter": false,
+    "color_filter": false,
+    "instance_filter": false,
+    "outlier_filter": false,
+    "range_filter": false,
+    "semantic_filter": false
+  },
+  "output": {
+    "bounding_box_max_xyz": [
+      0.896215558052063,
+      -1.0050873756408691,
+      1.7310283184051514
+    ],
+    "bounding_box_min_xyz": [
+      -0.0022501591593027115,
+      -3.3632099628448486,
+      0.003051024628803134
+    ],
+    "format": "binary_little_endian PLY 1.0, XYZ float32 + RGB uint8",
+    "path": "/workspace/observations/20261212T043930Z/left_right_local_world_voxel_1cm.ply",
+    "points": 44090,
+    "sha256": "8fba4b1d043c2e3c3a32f15c959d25af2973553566bbc9a4e56bde035f57b513",
+    "verified_vertex_count": 44090
+  },
+  "output_header": [
+    "ply",
+    "format binary_little_endian 1.0",
+    "comment OpenRUA current-view local point cloud; NOT a complete room map or semantic map",
+    "comment source left_right_local_world.ply",
+    "comment world-aligned voxel size 0.010000 m",
+    "comment XYZ is voxel centroid; RGB is rounded mean color",
+    "comment no semantic, instance, robot-self, crop, color, or bounding-box filtering",
+    "comment points belonging to the robot may remain",
+    "element vertex 44090",
+    "property float x",
+    "property float y",
+    "property float z",
+    "property uchar red",
+    "property uchar green",
+    "property uchar blue",
+    "end_header"
+  ],
+  "robot_self_filter": {
+    "applied": false,
+    "points_that_may_remain": "Any visible robot surface, including Panda arm links, wrist/hand, gripper, and any visible mobile-base surface.",
+    "reason": "No simulator segmentation labels or timestamped complete PandaOmron body geometry were stored with this observation. The PLY contains only XYZRGB. Color or arbitrary spatial boxes are not reliable robot identifiers."
+  },
+  "scope": "current-view local point cloud; not a complete room map or semantic map",
+  "status": "success",
+  "voxel_filter": {
+    "coordinate_frame": "world",
+    "grid_origin_xyz": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max_input_points_in_voxel": 156,
+    "mean_input_points_per_voxel": 13.935132683148106,
+    "occupied_voxels": 44090,
+    "output_rgb": "rounded arithmetic mean of uint8 RGB in each occupied voxel",
+    "output_xyz": "centroid of all input points in each occupied voxel",
+    "voxel_index": "floor(XYZ / voxel_size)",
+    "voxel_size_m": 0.01
+  }
+}

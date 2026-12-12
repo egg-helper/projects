@@ -1,0 +1,8 @@
+.openrua/runs/
+.openrua/connect/
+.openrua/*.lock
+.openrua/
+.claude/
+
+# Timestamped camera/depth captures are generated run evidence, not maintained code.
+observations/

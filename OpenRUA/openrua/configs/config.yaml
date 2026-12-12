@@ -1,0 +1,3 @@
+# Personal defaults. Project environments live in .openrua/settings.json.
+# Agent preferences, authentication and sandbox settings belong to the user.
+agent: claude-code

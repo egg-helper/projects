@@ -1,0 +1,46 @@
+{
+  "status": "passed",
+  "selection": {
+    "robot": "panda-omron",
+    "sim": "robosuite",
+    "bench": "robocasa365"
+  },
+  "suite": "CloseBlenderLid",
+  "task_id": 0,
+  "seed": 0,
+  "profiles_sha256": "09c62fbd9b499753082c58dbca70d70c322ef8e3b7eff6511bad177099860eca",
+  "checked_at": "2026-10-21T23:02:34.473955+00:00",
+  "images": {
+    "robot": {
+      "name": "openrua-sim-robocasa365",
+      "id": "sha256:233b3e4c144b2eb4a1d91db8e170aabcbd42532ba935b37a890d67c666eff80a"
+    },
+    "sandbox": {
+      "name": "openrua-sandbox-humble",
+      "id": "sha256:5c26589f92c753e58aa6026eb3a7739d92edd75d4bf51a232626093d9e0bfcc3"
+    }
+  },
+  "checks": {
+    "joint_states": true,
+    "camera_frame": true,
+    "trajectory": true,
+    "gripper_joint": true,
+    "joint_names": [
+      "panda_joint1",
+      "panda_joint2",
+      "panda_joint3",
+      "panda_joint4",
+      "panda_joint5",
+      "panda_joint6",
+      "panda_joint7",
+      "panda_right_finger_joint1",
+      "panda_right_finger_joint2"
+    ],
+    "planning_frame": true
+  },
+  "agent_binaries": {
+    "claude-code": "2.1.306 (Claude Code)",
+    "codex": "codex-cli 0.163.0"
+  },
+  "scope": "Simulation startup, reset, ROS image and joint streams, declared gripper joint, no-op trajectory, declared planning frame against FK and TF, agent CLI versions. No model task or physical robot validation."
+}

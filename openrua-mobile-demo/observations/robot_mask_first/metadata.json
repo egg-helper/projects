@@ -1,0 +1,189 @@
+{
+  "cameras": {
+    "robot0_agentview_left": {
+      "camera_info_file": "left_camera_info.json",
+      "color_encoding_live": "rgb8",
+      "depth_encoding_live": "32FC1",
+      "depth_m_max": 1.8182036876678467,
+      "depth_m_min": 0.3810427486896515,
+      "frame_id": "robot0_agentview_left_optical_frame",
+      "image_pixels": 307200,
+      "invalid_depth_points": 0,
+      "raw_depth_file": "left_depth_raw.npy",
+      "retained_non_robot_points": 264277,
+      "rgb_file": "left_rgb.png",
+      "robot_mask_pixels": 42923,
+      "stamp": {
+        "nanosec": 500000000,
+        "sec": 0
+      },
+      "topics": {
+        "camera_info": "/robot0_agentview_left/color/camera_info",
+        "color": "/robot0_agentview_left/color/image_raw",
+        "depth": "/robot0_agentview_left/depth/image_raw",
+        "robot_mask": "/robot0_agentview_left/segmentation/robot_mask"
+      },
+      "transform": {
+        "matrix_row_major": [
+          [
+            0.2024231588247829,
+            0.5280845938029979,
+            -0.8247129964777562,
+            1.299784599144441
+          ],
+          [
+            0.979204564305016,
+            -0.09750358832856088,
+            0.17790860436549616,
+            -2.568292251198715
+          ],
+          [
+            0.013538316572630438,
+            -0.8435755520704576,
+            -0.5368398289372744,
+            1.75001144688629
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "quaternion_xyzw": [
+          0.6776368083440085,
+          0.5560829708289786,
+          -0.29926601902258443,
+          -0.3768553242157221
+        ],
+        "requested_stamp": {
+          "nanosec": 500000000,
+          "sec": 0
+        },
+        "returned_stamp": {
+          "nanosec": 500000000,
+          "sec": 0
+        },
+        "source_frame": "robot0_agentview_left_optical_frame",
+        "static": false,
+        "target_frame": "world",
+        "translation_xyz": [
+          1.299784599144441,
+          -2.568292251198715,
+          1.75001144688629
+        ]
+      },
+      "valid_depth_points": 307200
+    },
+    "robot0_agentview_right": {
+      "camera_info_file": "right_camera_info.json",
+      "color_encoding_live": "rgb8",
+      "depth_encoding_live": "32FC1",
+      "depth_m_max": 1.6442986726760864,
+      "depth_m_min": 0.48536285758018494,
+      "frame_id": "robot0_agentview_right_optical_frame",
+      "image_pixels": 307200,
+      "invalid_depth_points": 0,
+      "raw_depth_file": "right_depth_raw.npy",
+      "retained_non_robot_points": 256762,
+      "rgb_file": "right_rgb.png",
+      "robot_mask_pixels": 50438,
+      "stamp": {
+        "nanosec": 500000000,
+        "sec": 0
+      },
+      "topics": {
+        "camera_info": "/robot0_agentview_right/color/camera_info",
+        "color": "/robot0_agentview_right/color/image_raw",
+        "depth": "/robot0_agentview_right/depth/image_raw",
+        "robot_mask": "/robot0_agentview_right/segmentation/robot_mask"
+      },
+      "transform": {
+        "matrix_row_major": [
+          [
+            -0.20152396013332674,
+            0.5281738757448142,
+            -0.8248760212740356,
+            1.3001059375145627
+          ],
+          [
+            0.9793900173905281,
+            0.09701860888143088,
+            -0.17715130077561714,
+            -1.8682923249546817
+          ],
+          [
+            -0.013538365040236311,
+            -0.8435755724956797,
+            -0.5368397956193487,
+            1.75001144688629
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "quaternion_xyzw": [
+          0.5563940210418762,
+          0.6773814222124243,
+          -0.3767179168929144,
+          -0.29943899759748904
+        ],
+        "requested_stamp": {
+          "nanosec": 500000000,
+          "sec": 0
+        },
+        "returned_stamp": {
+          "nanosec": 500000000,
+          "sec": 0
+        },
+        "source_frame": "robot0_agentview_right_optical_frame",
+        "static": false,
+        "target_frame": "world",
+        "translation_xyz": [
+          1.3001059375145627,
+          -1.8682923249546817,
+          1.75001144688629
+        ]
+      },
+      "valid_depth_points": 307200
+    }
+  },
+  "common_stamp": {
+    "nanosec": 500000000,
+    "sec": 0
+  },
+  "filtering": {
+    "kept": "finite depth strictly greater than zero, robot mask 0",
+    "outlier_filter": false,
+    "range_crop": null,
+    "removed": "NaN, +/-Inf, depth <= 0, and robot mask 255",
+    "robot_self_filter": "exact-stamp MuJoCo geom ancestry mask, 255 excluded",
+    "spatial_crop": null,
+    "voxel_size": null
+  },
+  "fusion": {
+    "bounding_box_world_max_xyz": [
+      0.8843809366226196,
+      -0.9536441564559937,
+      1.7318966388702393
+    ],
+    "bounding_box_world_min_xyz": [
+      -0.0023151233326643705,
+      -3.307556390762329,
+      0.0030468234326690435
+    ],
+    "input_valid_points": 521039,
+    "method": "concatenate exact-time world-frame points from both aligned RGB-D cameras",
+    "output_points": 521039,
+    "overlap_deduplicated": false,
+    "ply_file": "left_right_local_world_no_robot.ply",
+    "ply_format": "binary_little_endian 1.0, XYZ float32 + RGB uint8",
+    "voxel_downsampled": false
+  },
+  "scope": "current-view local point cloud, not a complete room map",
+  "status": "success",
+  "world_frame": "world"
+}

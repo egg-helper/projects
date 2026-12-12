@@ -1,0 +1,76 @@
+{
+  "reason": "arm or gripper joint position changed",
+  "records": [
+    {
+      "cmd_vel_subscribers": 1,
+      "contact_markers": 0,
+      "force_norm": 4.784556851282736,
+      "kind": "initial",
+      "pose": {
+        "quaternion_xyzw": [
+          0.0,
+          0.0,
+          -0.9999999724187337,
+          -0.0002348670517142602
+        ],
+        "stamp": 0.5,
+        "x": 0.799924191175917,
+        "y": -2.2180643377417946,
+        "yaw_deg": 179.97308621813275,
+        "yaw_rad": 3.1411229194820462,
+        "z": 0.0
+      }
+    },
+    {
+      "accumulated_yaw_deg": 0.06698758626180171,
+      "accumulated_yaw_rad": 0.00116915393823216,
+      "commanded_angular_z": 0.1,
+      "contact_markers": 0,
+      "delta_yaw_deg": 0.06698758626180171,
+      "delta_yaw_rad": 0.00116915393823216,
+      "force_change": 0.9858733234206207,
+      "kind": "step",
+      "max_joint_drift_rad": 0.048757706140831414,
+      "pose": {
+        "quaternion_xyzw": [
+          0.0,
+          0.0,
+          -0.9999999388514884,
+          0.00034970990811423536
+        ],
+        "stamp": 0.6000000000000001,
+        "x": 0.7996490359617915,
+        "y": -2.217887772832519,
+        "yaw_deg": -179.95992619560548,
+        "yaw_rad": -3.1408932337593085,
+        "z": 0.0
+      },
+      "step": 1,
+      "step_translation_m": 0.00032693356977818726,
+      "total_translation_m": 0.00032693356977818726
+    },
+    {
+      "actual_rotation_deg": 0.06698758626180171,
+      "actual_rotation_rad": 0.00116915393823216,
+      "kind": "final",
+      "pose": {
+        "quaternion_xyzw": [
+          0.0,
+          0.0,
+          -0.9999999388514884,
+          0.00034970990811423536
+        ],
+        "stamp": 0.6000000000000001,
+        "x": 0.7996490359617915,
+        "y": -2.217887772832519,
+        "yaw_deg": -179.95992619560548,
+        "yaw_rad": -3.1408932337593085,
+        "z": 0.0
+      },
+      "reason": "arm or gripper joint position changed",
+      "status": "stopped",
+      "total_translation_m": 0.00032693356977818726
+    }
+  ],
+  "status": "stopped"
+}
