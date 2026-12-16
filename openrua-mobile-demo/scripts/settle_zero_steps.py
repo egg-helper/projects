@@ -142,8 +142,12 @@ def max_named_abs(values, names):
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--steps", type=int, default=10)
+    parser.add_argument("--warmup-steps", type=int, default=0,
+                        help="initial samples to exclude from the drift trend check")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    if not 0 <= args.warmup_steps < args.steps:
+        parser.error("--warmup-steps must be nonnegative and smaller than --steps")
 
     rclpy.init()
     node = Monitor()
@@ -272,7 +276,7 @@ def main() -> int:
 
             # Stop when three recent joint increments fail to decrease and remain
             # materially nonzero. This avoids advancing a continuously drifting scene.
-            if len(all_step_delta) >= 4:
+            if len(all_step_delta) >= max(4, args.warmup_steps + 3):
                 recent = all_step_delta[-3:]
                 if min(recent) > 1e-3 and recent[-1] >= recent[0] * 0.95:
                     status, reason = "stopped", "joint drift is not decreasing"
@@ -297,7 +301,8 @@ def main() -> int:
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(
             json.dumps(
-                {"status": status, "reason": reason, "records": records},
+                {"status": status, "reason": reason, "max_steps": args.steps,
+                 "warmup_steps": args.warmup_steps, "records": records},
                 indent=2,
                 sort_keys=True,
             )

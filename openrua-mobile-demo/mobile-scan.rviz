@@ -1,0 +1,44 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Enabled: true
+  Global Options:
+    Background Color: 28; 33; 39
+    Fixed Frame: world
+  Displays:
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Expanded kitchen point cloud
+      Enabled: true
+      Position Transformer: XYZ
+      Color Transformer: RGB8
+      Size (Pixels): 2
+      Style: Points
+      Decay Time: 0
+      Topic:
+        Value: /openrua/mobile_scan
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Depth: 1
+      Value: true
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/FocusCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Name: Current View
+      Distance: 7.0
+      Focal Point:
+        X: 2.08
+        Y: -2.05
+        Z: 0.7
+      Pitch: 1.04
+      Yaw: -1.15
+      Target Frame: <Fixed Frame>
+      Value: Orbit (rviz)
+Window Geometry:
+  Width: 1260
+  Height: 870

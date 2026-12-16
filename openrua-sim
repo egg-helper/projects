@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+set -eo pipefail
+
+root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+cache="$root/.cache/openrua"
+scene=${1:-drawer}
+if [[ $# != 0 ]]; then shift; fi
+
+case "$scene" in
+    drawer)
+        domain=72
+        sources=(
+            "$cache/src/LIBERO-PRO-5368540790fde9a18584d64105ec5ac16d8926bd/libero"
+            "$cache/src/robosuite-a498b087d4bc5a3981e3d27030d09bc537a537f3"
+        )
+        ;;
+    mobile)
+        domain=73
+        sources=(
+            "$cache/src/robocasa-921c9a5736a8d0ea5589657898aadcfa55a6a195"
+            "$cache/src/robosuite-5ce6643f3092639d08f7b0f90ed1c6a84f50552c"
+        )
+        ;;
+    -h|--help)
+        printf '%s\n' '用法：./openrua-sim [drawer|mobile] [--suite NAME] [--task-id N] [--seed N]' \
+            '另开终端：./openrua-sim [drawer|mobile] shell [COMMAND ...]'
+        exit 0
+        ;;
+    *) printf '未知仿真场景：%s\n' "$scene" >&2; exit 2 ;;
+esac
+
+venv="$root/.venv"
+if [[ ! -x "$venv/bin/python3" || ! -f /opt/ros/humble/setup.bash ]]; then
+    printf '%s\n' '缺少项目 Python 环境或 /opt/ros/humble。' >&2
+    exit 1
+fi
+
+unset PYTHONPATH AMENT_PREFIX_PATH COLCON_PREFIX_PATH LD_LIBRARY_PATH ROS_DISCOVERY_SERVER ROS_STATIC_PEERS
+unset FASTRTPS_DEFAULT_PROFILES_FILE FASTDDS_DEFAULT_PROFILES_FILE CYCLONEDDS_URI
+export PYTHONNOUSERSITE=1
+source /opt/ros/humble/setup.bash
+overlay="$cache/ros-overlay"
+prefix="$overlay/opt/ros/humble"
+if [[ -d "$prefix" ]]; then
+    export AMENT_PREFIX_PATH="$prefix:$AMENT_PREFIX_PATH"
+    export LD_LIBRARY_PATH="$prefix/lib:$prefix/lib/x86_64-linux-gnu:$overlay/usr/lib/x86_64-linux-gnu${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+    export PYTHONPATH="$prefix/lib/python3.10/site-packages:$prefix/local/lib/python3.10/dist-packages:$overlay/usr/lib/python3/dist-packages${PYTHONPATH:+:$PYTHONPATH}"
+fi
+
+export PATH="$venv/bin:$PATH"
+export PYTHONPATH="$root/OpenRUA:${sources[0]}:${sources[1]}${PYTHONPATH:+:$PYTHONPATH}"
+export ROS_DOMAIN_ID="$domain" ROS_LOCALHOST_ONLY=1 RMW_IMPLEMENTATION=rmw_fastrtps_cpp
+export MUJOCO_GL="${MUJOCO_GL:-egl}" PYOPENGL_PLATFORM="${MUJOCO_GL:-egl}"
+export MUJOCO_EGL_DEVICE_ID="${MUJOCO_EGL_DEVICE_ID:-0}"
+export LP_NUM_THREADS="${LP_NUM_THREADS:-4}" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+export LIBERO_CONFIG_PATH="$cache/libero-settings"
+export OPENRUA_MATERIALS="$cache/runs/$scene/robot"
+export ROS_LOG_DIR="$cache/runs/$scene/ros-logs"
+
+if [[ ${1:-} == shell ]]; then
+    shift
+    if [[ $# == 0 ]]; then
+        exec bash --norc -i
+    fi
+    exec "$@"
+fi
+
+exec "$venv/bin/python3" "$root/scripts/openrua_sim.py" "$scene" "$@"

@@ -1,0 +1,252 @@
+{
+  "error_code": 1,
+  "planning_scene_world_object_ids": [
+    "fridge_area_floor",
+    "fridge_neighbor_lower_y_wall",
+    "fridge_neighbor_upper_y_counter",
+    "fridge_rgbd_body"
+  ],
+  "all_trajectory_points_self_collision_valid": true,
+  "trajectory": [
+    {
+      "positions": {
+        "panda_joint1": 2.3201235262639273,
+        "panda_joint2": -1.2378253603397904,
+        "panda_joint3": -1.5732212244906045,
+        "panda_joint4": -1.5824574731794319,
+        "panda_joint5": -2.814339679897356,
+        "panda_joint6": 2.3170235388847265,
+        "panda_joint7": -0.7771009170390809
+      },
+      "time_from_start": {
+        "sec": 0,
+        "nanosec": 0
+      }
+    },
+    {
+      "positions": {
+        "panda_joint1": 2.319196486877592,
+        "panda_joint2": -1.2375756031546148,
+        "panda_joint3": -1.5729188174546338,
+        "panda_joint4": -1.5840199731794318,
+        "panda_joint5": -2.814300144382521,
+        "panda_joint6": 2.316423748661429,
+        "panda_joint7": -0.7767899676450282
+      },
+      "time_from_start": {
+        "sec": 0,
+        "nanosec": 105000000
+      }
+    },
+    {
+      "positions": {
+        "panda_joint1": 2.3164153687185847,
+        "panda_joint2": -1.236826331599088,
+        "panda_joint3": -1.5720115963467212,
+        "panda_joint4": -1.588707473179432,
+        "panda_joint5": -2.8141815378380146,
+        "panda_joint6": 2.314624377991536,
+        "panda_joint7": -0.77585711946287
+      },
+      "time_from_start": {
+        "sec": 0,
+        "nanosec": 210000000
+      }
+    },
+    {
+      "positions": {
+        "panda_joint1": 2.311780039125665,
+        "panda_joint2": -1.2355776368522084,
+        "panda_joint3": -1.5704991377126365,
+        "panda_joint4": -1.5965199711612643,
+        "panda_joint5": -2.8139836376479685,
+        "panda_joint6": 2.311625490631144,
+        "panda_joint7": -0.7743025168564428
+      },
+      "time_from_start": {
+        "sec": 0,
+        "nanosec": 315000000
+      }
+    },
+    {
+      "positions": {
+        "panda_joint1": 2.3052828428016117,
+        "panda_joint2": -1.2338347268402088,
+        "panda_joint3": -1.5683571664637939,
+        "panda_joint4": -1.607457445968918,
+        "panda_joint5": -2.813693689275759,
+        "panda_joint6": 2.307430702476174,
+        "panda_joint7": -0.7721344106501078
+      },
+      "time_from_start": {
+        "sec": 0,
+        "nanosec": 420000000
+      }
+    },
+    {
+      "positions": {
+        "panda_joint1": 2.2969113401585033,
+        "panda_joint2": -1.2316060692492559,
+        "panda_joint3": -1.5655462915128215,
+        "panda_joint4": -1.6215198890555702,
+        "panda_joint5": -2.8132910049917714,
+        "panda_joint6": 2.3020458699176922,
+        "panda_joint7": -0.7693661791872637
+      },
+      "time_from_start": {
+        "sec": 0,
+        "nanosec": 525000000
+      }
+    },
+    {
+      "positions": {
+        "panda_joint1": 2.286651654518431,
+        "panda_joint2": -1.228902330006998,
+        "panda_joint3": -1.5620232763299489,
+        "panda_joint4": -1.6387072827162559,
+        "panda_joint5": -2.812753315042909,
+        "panda_joint6": 2.295477395233733,
+        "panda_joint7": -0.7660122966776124
+      },
+      "time_from_start": {
+        "sec": 0,
+        "nanosec": 630000000
+      }
+    },
+    {
+      "positions": {
+        "panda_joint1": 2.2744876349146894,
+        "panda_joint2": -1.2257383572377363,
+        "panda_joint3": -1.557734100688417,
+        "panda_joint4": -1.6590171078639857,
+        "panda_joint5": -2.8120528867097923,
+        "panda_joint6": 2.2877342767848514,
+        "panda_joint7": -0.762091408759821
+      },
+      "time_from_start": {
+        "sec": 0,
+        "nanosec": 735000000
+      }
+    },
+    {
+      "positions": {
+        "panda_joint1": 2.2616794994955267,
+        "panda_joint2": -1.2224591144869301,
+        "panda_joint3": -1.5530853126451813,
+        "panda_joint4": -1.6803216378785764,
+        "panda_joint5": -2.8112418200966585,
+        "panda_joint6": 2.279633942139809,
+        "panda_joint7": -0.7580283801793879
+      },
+      "time_from_start": {
+        "sec": 0,
+        "nanosec": 840000000
+      }
+    },
+    {
+      "positions": {
+        "panda_joint1": 2.2505048609207003,
+        "panda_joint2": -1.2196448008406593,
+        "panda_joint3": -1.5489177829960599,
+        "panda_joint4": -1.6988404991387707,
+        "panda_joint5": -2.81047277842956,
+        "panda_joint6": 2.2726113044759684,
+        "panda_joint7": -0.7545387395678584
+      },
+      "time_from_start": {
+        "sec": 0,
+        "nanosec": 945000000
+      }
+    },
+    {
+      "positions": {
+        "panda_joint1": 2.241186081731535,
+        "panda_joint2": -1.217333207218645,
+        "panda_joint3": -1.5453623455273737,
+        "panda_joint4": -1.7142343066179078,
+        "panda_joint5": -2.809787753906237,
+        "panda_joint6": 2.2667870133740964,
+        "panda_joint7": -0.751668309155155
+      },
+      "time_from_start": {
+        "sec": 1,
+        "nanosec": 50000000
+      }
+    },
+    {
+      "positions": {
+        "panda_joint1": 2.233739376471151,
+        "panda_joint2": -1.21551018053234,
+        "panda_joint3": -1.5424687858354695,
+        "panda_joint4": -1.7265030858416632,
+        "panda_joint5": -2.809211908757436,
+        "panda_joint6": 2.2621537596258237,
+        "panda_joint7": -0.7494005526392884
+      },
+      "time_from_start": {
+        "sec": 1,
+        "nanosec": 155000000
+      }
+    },
+    {
+      "positions": {
+        "panda_joint1": 2.2281780707620396,
+        "panda_joint2": -1.2141629567233791,
+        "panda_joint3": -1.540277695321223,
+        "panda_joint4": -1.7356468301050725,
+        "panda_joint5": -2.8087655465097012,
+        "panda_joint6": 2.258705652641893,
+        "panda_joint7": -0.7477219568196354
+      },
+      "time_from_start": {
+        "sec": 1,
+        "nanosec": 260000000
+      }
+    },
+    {
+      "positions": {
+        "panda_joint1": 2.22451534522755,
+        "panda_joint2": -1.2132782651376666,
+        "panda_joint3": -1.5388291158213472,
+        "panda_joint4": -1.741665554211434,
+        "panda_joint5": -2.808468587244683,
+        "panda_joint6": 2.2564369049225266,
+        "panda_joint7": -0.7466191592979328
+      },
+      "time_from_start": {
+        "sec": 1,
+        "nanosec": 365000000
+      }
+    },
+    {
+      "positions": {
+        "panda_joint1": 2.222754354528053,
+        "panda_joint2": -1.2128529169537274,
+        "panda_joint3": -1.5381326576776118,
+        "panda_joint4": -1.744559278317796,
+        "panda_joint5": -2.8083258131004283,
+        "panda_joint6": 2.255346120588378,
+        "panda_joint7": -0.7460889486226147
+      },
+      "time_from_start": {
+        "sec": 1,
+        "nanosec": 470000000
+      }
+    },
+    {
+      "positions": {
+        "panda_joint1": 2.222581801625313,
+        "panda_joint2": -1.2128112386735213,
+        "panda_joint3": -1.538064414344826,
+        "panda_joint4": -1.7448428235372133,
+        "panda_joint5": -2.808311823195181,
+        "panda_joint6": 2.255239238704689,
+        "panda_joint7": -0.7460369952584567
+      },
+      "time_from_start": {
+        "sec": 1,
+        "nanosec": 575000000
+      }
+    }
+  ]
+}

@@ -1,3 +1,12 @@
 .openrua/runs/
+.openrua/ovimap/
+.openrua/navmap/
 .openrua/connect/
 .openrua/*.lock
+
+.venv-semantic/
+.openrua/semantic_map/
+
+.openrua/settings.json
+.openrua/configs/
+observations/*/frames/

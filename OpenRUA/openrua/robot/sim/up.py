@@ -25,7 +25,7 @@ import threading
 from pathlib import Path
 
 from openrua.robot.sim.client import BridgeClient
-from openrua.robot.sim.install import PYTHON
+from openrua.robot.sim.install import PYTHON, ROOT
 
 
 def up(
@@ -80,6 +80,19 @@ def up(
         peers_file.write_text(peers_xml)
         env += ["-e", f"FASTRTPS_DEFAULT_PROFILES_FILE={peers_file}"]
     net = ["--network", network] if network else []
+    # The local CloseBlenderLid profile reuses the small, already verified
+    # asset set from the host instead of copying or downloading all kitchens.
+    asset_mounts = []
+    if image == "openrua-sim-robocasa365_local":
+        source = os.environ.get("OPENRUA_ROBOCASA_ASSETS")
+        if not source:
+            raise ValueError("set OPENRUA_ROBOCASA_ASSETS for robocasa365_local")
+        assets = Path(source).expanduser().resolve()
+        if not all((assets / child).is_dir() for child in
+                   ("textures", "objects/lightwheel", "fixtures")):
+            raise ValueError(f"incomplete local RoboCasa assets: {assets}")
+        target = f"{ROOT}/robocasa365/robocasa/robocasa/models/assets"
+        asset_mounts = ["-v", f"{assets}:{target}:ro"]
     # GPU rendering (host needs nvidia-container-toolkit): MUJOCO_GL
     # stays "egl" either way; with the driver injected, EGL picks the
     # GPU; without, it falls back to llvmpipe. Physics is CPU in both
@@ -117,7 +130,7 @@ def up(
         [
             "docker", "run", "-i", "--rm", "--name", name,
             *net, *gpu_args, *env, *(extra_env or []),
-            "-v", f"{config_dir}:{config_dir}",
+            "-v", f"{config_dir}:{config_dir}", *asset_mounts,
             image, *bridge,
         ],
         stdin=subprocess.PIPE,

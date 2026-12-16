@@ -48,6 +48,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("ply", type=Path)
     parser.add_argument("--stride", type=int, default=4)
+    parser.add_argument("--topic", default="/openrua/local_cloud")
     parser.add_argument("--check", action="store_true", help="validate PLY without starting ROS")
     args = parser.parse_args()
     if args.stride < 1:
@@ -68,7 +69,7 @@ def main():
     qos = QoSProfile(depth=1)
     qos.reliability = ReliabilityPolicy.RELIABLE
     qos.durability = DurabilityPolicy.TRANSIENT_LOCAL
-    publisher = node.create_publisher(PointCloud2, "/openrua/local_cloud", qos)
+    publisher = node.create_publisher(PointCloud2, args.topic, qos)
     message = PointCloud2()
     message.header.frame_id = "world"
     message.height = 1
@@ -91,7 +92,7 @@ def main():
 
     publish()
     node.create_timer(1.0, publish)
-    print("RViz topic: /openrua/local_cloud; fixed frame: world", flush=True)
+    print(f"RViz topic: {args.topic}; fixed frame: world", flush=True)
     try:
         rclpy.spin(node)
     except (KeyboardInterrupt, ExternalShutdownException):

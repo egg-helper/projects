@@ -1,0 +1,19 @@
+{
+  "source_scan": ".openrua/runs/mobile-demo/20261213T073540Z-scan",
+  "source_occupancy": ".openrua/navmap/20261213T073540Z-scan",
+  "source_semantics": ".openrua/semantic_map/demo-merged/observations.json",
+  "footprint_box_local_xy_m": [
+    -0.55,
+    0.14999999999999997,
+    -0.25,
+    0.25
+  ],
+  "measured_poses": 2785,
+  "swept_cells": 1884,
+  "previously_marked_occupied_in_sweep": 25,
+  "previously_unknown_in_sweep": 0,
+  "free_cells": 5344,
+  "occupied_cells": 723,
+  "unknown_cells": 4133,
+  "scope": "fixed scene map corrected by measured robot footprint; offline route plan only"
+}

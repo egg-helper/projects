@@ -1,0 +1,18 @@
+{
+  "target_label": "refrigerator",
+  "target_id": 2,
+  "goal_station": "east_fridge",
+  "station_route": [
+    "baseline",
+    "west_center",
+    "west_south",
+    "west_north",
+    "sink_left",
+    "sink_right",
+    "east_stove",
+    "east_fridge"
+  ],
+  "measured_edge_distance_m": 6.887,
+  "requires_start_pose_check": true,
+  "execution": "plan only; controller not started"
+}

@@ -17,6 +17,7 @@ Dependencies: rclpy, tf2_ros, sensor_msgs, cv_bridge, numpy, OpenCV, PyYAML.
 import argparse
 import json
 import math
+import os
 import time
 from pathlib import Path
 
@@ -130,7 +131,8 @@ class Capture(Node):
 
 
 def load_manifest():
-    manifest = yaml.safe_load(Path("/robot/machine.yaml").read_text())
+    materials = Path(os.environ.get("OPENRUA_MATERIALS", "/robot"))
+    manifest = yaml.safe_load((materials / "machine.yaml").read_text())
     world = manifest.get("frames", {}).get("world")
     if not world:
         raise RuntimeError("machine manifest has no frames.world")

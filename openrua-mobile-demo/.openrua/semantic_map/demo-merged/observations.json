@@ -1,0 +1,227 @@
+{
+  "source_scene": ".openrua/ovimap/20261213T073540Z-scan",
+  "navigation_map": ".openrua/navmap/20261213T073540Z-scan",
+  "model": "yolov8s-worldv2.pt",
+  "frames_processed": 22,
+  "observation_count": 9,
+  "object_count": 2,
+  "objects": [
+    {
+      "id": 1,
+      "label": "potted plant",
+      "world_xyz": [
+        0.3774,
+        -2.4396,
+        1.012
+      ],
+      "observations": 7,
+      "score_max": 0.8356,
+      "frames": [
+        0,
+        2,
+        3,
+        5,
+        6,
+        18,
+        19
+      ],
+      "map_cell": [
+        13,
+        47
+      ]
+    },
+    {
+      "id": 2,
+      "label": "refrigerator",
+      "world_xyz": [
+        3.5868,
+        -2.7997,
+        1.278
+      ],
+      "observations": 2,
+      "score_max": 0.8395,
+      "frames": [
+        13,
+        14
+      ],
+      "map_cell": [
+        77,
+        40
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "frame": 0,
+      "station": "baseline",
+      "camera": "robot0_agentview_left",
+      "label": "potted plant",
+      "score": 0.8356,
+      "box_xyxy": [
+        245.2,
+        253.6,
+        304.0,
+        315.7
+      ],
+      "world_xyz": [
+        0.3701,
+        -2.4342,
+        1.0158
+      ],
+      "depth_sample_count": 1260
+    },
+    {
+      "frame": 2,
+      "station": "west_center",
+      "camera": "robot0_agentview_left",
+      "label": "potted plant",
+      "score": 0.734,
+      "box_xyxy": [
+        238.7,
+        192.8,
+        284.5,
+        239.8
+      ],
+      "world_xyz": [
+        0.3749,
+        -2.4345,
+        1.012
+      ],
+      "depth_sample_count": 729
+    },
+    {
+      "frame": 3,
+      "station": "west_center",
+      "camera": "robot0_agentview_right",
+      "label": "potted plant",
+      "score": 0.5129,
+      "box_xyxy": [
+        216.8,
+        181.9,
+        240.8,
+        225.7
+      ],
+      "world_xyz": [
+        0.3774,
+        -2.4462,
+        1.0132
+      ],
+      "depth_sample_count": 350
+    },
+    {
+      "frame": 5,
+      "station": "west_south",
+      "camera": "robot0_agentview_right",
+      "label": "potted plant",
+      "score": 0.819,
+      "box_xyxy": [
+        503.6,
+        201.1,
+        559.4,
+        250.9
+      ],
+      "world_xyz": [
+        0.3741,
+        -2.4464,
+        1.0105
+      ],
+      "depth_sample_count": 924
+    },
+    {
+      "frame": 6,
+      "station": "west_north",
+      "camera": "robot0_agentview_left",
+      "label": "potted plant",
+      "score": 0.6234,
+      "box_xyxy": [
+        22.7,
+        206.1,
+        60.5,
+        255.6
+      ],
+      "world_xyz": [
+        0.3784,
+        -2.4396,
+        1.0122
+      ],
+      "depth_sample_count": 588
+    },
+    {
+      "frame": 13,
+      "station": "east_stove",
+      "camera": "robot0_agentview_right",
+      "label": "refrigerator",
+      "score": 0.8395,
+      "box_xyxy": [
+        388.8,
+        0.0,
+        639.8,
+        447.8
+      ],
+      "world_xyz": [
+        3.5876,
+        -2.7777,
+        1.281
+      ],
+      "depth_sample_count": 21280
+    },
+    {
+      "frame": 14,
+      "station": "east_fridge",
+      "camera": "robot0_agentview_left",
+      "label": "refrigerator",
+      "score": 0.815,
+      "box_xyxy": [
+        107.5,
+        0.0,
+        410.6,
+        387.4
+      ],
+      "world_xyz": [
+        3.5859,
+        -2.8217,
+        1.275
+      ],
+      "depth_sample_count": 20932
+    },
+    {
+      "frame": 18,
+      "station": "aisle_west",
+      "camera": "robot0_agentview_left",
+      "label": "potted plant",
+      "score": 0.7458,
+      "box_xyxy": [
+        278.9,
+        96.2,
+        304.2,
+        121.3
+      ],
+      "world_xyz": [
+        0.3789,
+        -2.4414,
+        1.0058
+      ],
+      "depth_sample_count": 210
+    },
+    {
+      "frame": 19,
+      "station": "aisle_west",
+      "camera": "robot0_agentview_right",
+      "label": "potted plant",
+      "score": 0.6976,
+      "box_xyxy": [
+        349.0,
+        96.9,
+        372.7,
+        122.0
+      ],
+      "world_xyz": [
+        0.3823,
+        -2.4372,
+        1.0064
+      ],
+      "depth_sample_count": 195
+    }
+  ],
+  "scope": "detected box foreground surface points, clustered within 0.5 m by class; approximate landmarks, not instance masks or navigation goals"
+}

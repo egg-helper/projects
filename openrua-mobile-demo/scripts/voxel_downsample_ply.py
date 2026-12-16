@@ -128,12 +128,22 @@ def main() -> int:
     parser.add_argument("input", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--voxel-size", type=float, default=0.01)
+    parser.add_argument("--capture-metadata", type=Path, help="acquisition metadata for the input PLY")
     parser.add_argument("--metadata", type=Path, required=True)
     args = parser.parse_args()
     if args.voxel_size <= 0:
         raise SystemExit("voxel size must be positive")
     if args.input.resolve() == args.output.resolve():
         raise SystemExit("output must differ from input; the original is retained")
+
+    source_filter = None
+    if args.capture_metadata:
+        capture = json.loads(args.capture_metadata.read_text())
+        if capture.get("status") != "success" or capture.get("fusion", {}).get("ply_file") != args.input.name:
+            parser.error("capture metadata does not identify the input PLY")
+        cameras = capture.get("cameras", {})
+        if cameras and all(camera.get("topics", {}).get("robot_mask") for camera in cameras.values()):
+            source_filter = capture.get("filtering", {}).get("robot_self_filter")
 
     input_hash_before = sha256(args.input)
     vertices, input_header = read_ply(args.input)
@@ -194,6 +204,12 @@ def main() -> int:
         "input_header": input_header,
         "output_header": output_header,
     }
+    if source_filter:
+        metadata["robot_self_filter"] = {
+            "applied": True,
+            "stage": "input acquisition",
+            "method": source_filter,
+        }
     args.metadata.write_text(json.dumps(metadata, indent=2, sort_keys=True) + "\n")
     print(json.dumps(metadata, indent=2, sort_keys=True))
     return 0
