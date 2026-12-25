@@ -1,47 +1,54 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OVI-MAP + OpenRUA 冰箱任务</title>
-
-    <style>
-        body {
-            margin: 0;
-            padding: 40px 20px;
-            background: #f5f7fa;
-            font-family: Arial, sans-serif;
-            text-align: center;
-        }
-
-        h1 {
-            color: #24292f;
-        }
-
-        .container {
-            max-width: 900px;
-            margin: 40px auto;
-        }
-
-        video {
-            width: 100%;
-            border-radius: 12px;
-            background: black;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>机器人仿真实验展示</title>
+  <style>
+    body { margin:0; background:#f6f8fa; color:#172635; font:16px/1.6 system-ui,sans-serif }
+    main { max-width:900px; margin:auto; padding:32px 16px 64px }
+    header, .heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px }
+    header { border-bottom:1px solid #d8dfe4; padding-bottom:18px }
+    h1,h2,p { margin:0 }
+    h1 { font-size:clamp(24px,4vw,32px) }
+    h2 { font-size:clamp(18px,3vw,23px) }
+    span { color:#007265; margin-right:12px; font:600 16px monospace }
+    nav { display:flex; gap:20px }
+    a { color:#006b60; text-underline-offset:4px }
+    section { padding-top:30px }
+    p,time { color:#506070; font-size:15px }
+    p { margin:5px 0 14px }
+    video { display:block; width:100%; aspect-ratio:16/9; border-radius:12px; background:#101820 }
+  </style>
 </head>
-
 <body>
-
-    <div class="container">
-        <h1>OVI-MAP + OpenRUA 冰箱任务</h1>
-        <p>更多演示 · <a href="./g2.html">智元 G2 跨房间送书（30 秒）</a></p>
-
-        <video controls playsinline preload="metadata">
-            <source src="./ovi-map+openrua冰箱任务.mp4" type="video/mp4">
-            您的浏览器不支持视频播放。
-        </video>
-    </div>
-
+  <main>
+    <header>
+      <h1>机器人仿真实验展示</h1>
+      <nav aria-label="跳转到实验"><a href="#g2">跨房间送书</a><a href="#fridge">冰箱任务</a></nav>
+    </header>
+    <section id="g2">
+      <div class="heading">
+        <h2 id="book-title"><span>01</span>智元 G2 跨房间送书</h2>
+        <time datetime="PT30S">00:30</time>
+      </div>
+      <p>从北卧室出发，在客厅取书，送到东卧室斗柜。MuJoCo 加速回放，使用场景标签和预设路线。</p>
+      <video controls playsinline preload="metadata" aria-labelledby="book-title">
+        <source src="./G2_three_rooms_30s.mp4" type="video/mp4">
+        <a href="./G2_three_rooms_30s.mp4">打开送书视频</a>
+      </video>
+    </section>
+    <section id="fridge">
+      <div class="heading">
+        <h2 id="fridge-title"><span>02</span>OVI-MAP + OpenRUA 冰箱任务</h2>
+        <time datetime="PT33.24S">00:33</time>
+      </div>
+      <p>移动机器人在厨房中驶向冰箱，调整机械臂姿态并打开冰箱门。</p>
+      <video controls playsinline preload="metadata" aria-labelledby="fridge-title">
+        <source src="./ovi-map+openrua冰箱任务.mp4" type="video/mp4">
+        <a href="./ovi-map+openrua冰箱任务.mp4">打开冰箱任务视频</a>
+      </video>
+    </section>
+  </main>
 </body>
 </html>
